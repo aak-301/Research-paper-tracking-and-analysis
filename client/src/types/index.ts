@@ -40,6 +40,7 @@ export interface Paper {
   citationCount: number;
   impactScore: string;
   dateAdded: string;
+  url?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -52,6 +53,7 @@ export interface CreatePaperRequest {
   citationCount: number;
   impactScore: string;
   dateAdded: string;
+  url?: string;
 }
 
 export interface PaperFilters {

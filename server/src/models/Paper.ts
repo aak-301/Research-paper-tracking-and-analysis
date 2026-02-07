@@ -15,6 +15,7 @@ export interface IPaper extends Document {
   citationCount: number;
   impactScore: string;
   dateAdded: Date;
+  url?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -72,6 +73,24 @@ const paperSchema = new Schema<IPaper>(
     dateAdded: {
       type: Date,
       required: [true, 'Date added is required'],
+    },
+    url: {
+      type: String,
+      trim: true,
+      maxlength: [1000, 'URL cannot exceed 1000 characters'],
+      validate: {
+        validator: function(v: string) {
+          // Allow empty string or valid URL
+          if (!v || v === '') return true;
+          try {
+            new URL(v);
+            return true;
+          } catch {
+            return false;
+          }
+        },
+        message: 'Please provide a valid URL',
+      },
     },
   },
   {

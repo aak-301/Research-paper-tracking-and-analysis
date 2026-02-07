@@ -20,6 +20,7 @@ import {
   Bookmark as BookmarkIcon,
   Star as StarIcon,
   CalendarToday as CalendarIcon,
+  Link as LinkIcon,
 } from '@mui/icons-material';
 import { useEffect } from 'react';
 import { apiClient } from '../../lib/api';
@@ -50,6 +51,7 @@ const AddPaperForm = ({ paperId, initialData, onSuccess, onCancel }: AddPaperFor
         citationCount: initialData.citationCount,
         impactScore: initialData.impactScore,
         dateAdded: new Date(initialData.dateAdded).toISOString().split('T')[0],
+        url: initialData.url || '',
       };
     }
     return {
@@ -60,6 +62,7 @@ const AddPaperForm = ({ paperId, initialData, onSuccess, onCancel }: AddPaperFor
       citationCount: 0,
       impactScore: '',
       dateAdded: new Date().toISOString().split('T')[0], // Default to today in YYYY-MM-DD format
+      url: '',
     };
   });
 
@@ -74,6 +77,7 @@ const AddPaperForm = ({ paperId, initialData, onSuccess, onCancel }: AddPaperFor
         citationCount: initialData.citationCount,
         impactScore: initialData.impactScore,
         dateAdded: new Date(initialData.dateAdded).toISOString().split('T')[0],
+        url: initialData.url || '',
       });
     }
   }, [initialData]);
@@ -128,18 +132,19 @@ const AddPaperForm = ({ paperId, initialData, onSuccess, onCancel }: AddPaperFor
       // Convert date to ISO string format
       const dateAddedISO = new Date(formData.dateAdded).toISOString();
       
+      // Prepare submission data - convert empty URL string to undefined
+      const submissionData = {
+        ...formData,
+        dateAdded: dateAddedISO,
+        url: formData.url?.trim() || undefined,
+      };
+      
       if (isEditMode && paperId) {
         // Update existing paper
-        await apiClient.updatePaper(paperId, {
-          ...formData,
-          dateAdded: dateAddedISO,
-        });
+        await apiClient.updatePaper(paperId, submissionData);
       } else {
         // Create new paper
-        await apiClient.createPaper({
-          ...formData,
-          dateAdded: dateAddedISO,
-        });
+        await apiClient.createPaper(submissionData);
       }
 
       if (onSuccess) {
@@ -281,6 +286,40 @@ const AddPaperForm = ({ paperId, initialData, onSuccess, onCancel }: AddPaperFor
                 startAdornment: (
                   <InputAdornment position="start">
                     <NumbersIcon sx={{ color: theme.palette.text.secondary, fontSize: 20 }} />
+                  </InputAdornment>
+                ),
+              }}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  '&:hover fieldset': {
+                    borderColor: theme.palette.primary.main,
+                  },
+                  '&.Mui-focused fieldset': {
+                    borderWidth: 2,
+                  },
+                },
+                '& .MuiInputLabel-root.Mui-focused': {
+                  color: theme.palette.primary.main,
+                },
+              }}
+            />
+          </Grid>
+
+          <Grid item xs={12}>
+            <TextField
+              id="url"
+              name="url"
+              label="Paper URL"
+              type="url"
+              value={formData.url || ''}
+              onChange={handleChange}
+              fullWidth
+              variant="outlined"
+              placeholder="https://example.com/paper.pdf"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <LinkIcon sx={{ color: theme.palette.text.secondary, fontSize: 20 }} />
                   </InputAdornment>
                 ),
               }}

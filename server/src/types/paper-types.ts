@@ -14,6 +14,7 @@ export interface CreatePaperRequest {
   citationCount: number;
   impactScore: string;
   dateAdded: string; // ISO date string from frontend
+  url?: string;
 }
 
 // Update paper request type
