@@ -1,6 +1,5 @@
 # Research Paper Reading Tracker
 
-🔗 **Live Link:** [https://quickreply-assignment-1.onrender.com/](https://quickreply-assignment-1.onrender.com/)
 
 ## Test User Credentials
 
@@ -107,7 +106,6 @@ Comprehensive analytics visualizations:
 
    ```bash
    git clone <repository-url>
-   cd quickreply-assignment
    ```
 2. **Install server dependencies**
 
@@ -159,7 +157,7 @@ Comprehensive analytics visualizations:
 ## Project Structure
 
 ```
-quickreply-assignment/
+research-paper-trakcing-analysis/
 ├── client/                 # React frontend application
 │   ├── src/
 │   │   ├── components/    # Reusable UI components
