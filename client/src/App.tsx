@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import AddPaper from './pages/AddPaper';
 import Analytics from './pages/Analytics';
 import PaperDetails from './pages/PaperDetails';
+import AIAnalysis from './pages/AIAnalysis';
 
 function App() {
   const [themeMode, setThemeMode] = useState<'light' | 'dark'>(getTheme());
@@ -34,6 +35,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/add-paper" element={<AddPaper />} />
           <Route path="/analytics" element={<Analytics />} />
+          <Route path="/ai-analysis" element={<AIAnalysis />} />
           <Route path="/papers/:id" element={<PaperDetails />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
